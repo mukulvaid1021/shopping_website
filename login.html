@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - MUKUL STORE</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #6fa0e0 0%, #4a7fc7 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        /* Top Banner */
+        .top-banner {
+            background: #2d3748;
+            color: #fff;
+            padding: 10px 0;
+            font-size: 14px;
+        }
+
+        .banner-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .banner-left {
+            color: #cbd5e0;
+        }
+
+        .banner-right {
+            display: flex;
+            gap: 20px;
+        }
+
+        .banner-right a {
+            color: #6fa0e0;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .banner-right a:hover {
+            color: #9fc5e8;
+        }
+
+        /* Header */
+        .header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #2d3748;
+            text-decoration: none;
+        }
+
+        .logo::before {
+            content: "🛒";
+            margin-right: 10px;
+            font-size: 28px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #4a5568;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: #6fa0e0;
+        }
+
+        .cart-btn {
+            background: #2d3748;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.3s ease;
+        }
+
+        .cart-btn:hover {
+            background: #4a5568;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: calc(100vh - 120px);
+            padding: 40px 20px;
+        }
+
+        .login-container {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .login-header {
+            background: linear-gradient(135deg, #6fa0e0 0%, #4a7fc7 100%);
+            color: #fff;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .login-header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .login-header p {
+            opacity: 0.9;
+            font-size: 16px;
+        }
+
+        .login-form {
+            padding: 40px 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2d3748;
+            font-weight: 500;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #f7fafc;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #6fa0e0;
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(111, 160, 224, 0.1);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background: #2d3748;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            background: #4a5568;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(45, 55, 72, 0.3);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .forgot-password {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .forgot-password a {
+            color: #6fa0e0;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .forgot-password a:hover {
+            text-decoration: underline;
+        }
+
+        .signup-link {
+            text-align: center;
+            padding: 25px;
+            background: #f7fafc;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .signup-link a {
+            color: #6fa0e0;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .signup-link a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .banner-content {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-menu {
+                gap: 20px;
+            }
+
+            .login-container {
+                margin: 20px;
+            }
+            
+            .login-form {
+                padding: 30px 20px;
+            }
+        }
+
+        /* Loading state */
+        .login-btn.loading {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .login-btn.loading::after {
+            content: '';
+            width: 16px;
+            height: 16px;
+            margin-left: 10px;
+            border: 2px solid transparent;
+            border-top: 2px solid #fff;
+            border-radius: 50%;
+            display: inline-block;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Banner -->
+    <div class="top-banner">
+        <div class="banner-content">
+            <div class="banner-left">
+                Free shipping, 30-day return or refund guarantee.
+            </div>
+            <div class="banner-right">
+                <a href="signup.html">SIGN UP</a>
+                <span style="color: #6fa0e0;">SIGN IN</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <a href="index.html" class="logo">MUKUL STORE</a>
+            <nav class="nav-menu">
+                <a href="index.html">HOME</a>
+                <a href="about.html">ABOUT</a>
+                <a href="products.html">PRODUCTS</a>
+                <a href="#contact">CONTACT</a>
+            </nav>
+            <a href="#" class="cart-btn">🛒 0</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="login-container">
+            <div class="login-header">
+                <h1>Login to Your Account</h1>
+                <p>Welcome back! Please sign in to continue</p>
+            </div>
+            
+            <form class="login-form" id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username/Email:</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                
+                <button type="submit" class="login-btn" id="loginBtn">Sign In</button>
+                
+                <div class="forgot-password">
+                    <a href="#" onclick="forgotPassword()">Forgot your password?</a>
+                </div>
+            </form>
+            
+            <div class="signup-link">
+                <p>Don't have an account? <a href="signup.html">Create Account</a></p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Get stored users (or create demo users)
+        function getUsers() {
+            let users = [];
+            try {
+                users = JSON.parse(localStorage.getItem('users') || '[]');
+            } catch (e) {
+                users = [];
+            }
+            
+            // Add demo users if none exist
+            if (users.length === 0) {
+                users = [
+                    { 
+                        username: 'demo', 
+                        email: 'demo@example.com', 
+                        password: 'demo123', 
+                        name: 'Demo User' 
+                    },
+                    { 
+                        username: 'mukul', 
+                        email: 'mukul@store.com', 
+                        password: 'mukul123', 
+                        name: 'Mukul Store Admin' 
+                    }
+                ];
+                localStorage.setItem('users', JSON.stringify(users));
+            }
+            return users;
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+            const loginBtn = document.getElementById('loginBtn');
+            
+            if (!username || !password) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            // Add loading state
+            loginBtn.classList.add('loading');
+            loginBtn.disabled = true;
+            loginBtn.textContent = 'Signing In...';
+
+            // Simulate network delay for better UX
+            setTimeout(() => {
+                const users = getUsers();
+                
+                // Check if user exists (can login with username or email)
+                const user = users.find(u => 
+                    (u.username === username || u.email === username) && 
+                    u.password === password
+                );
+                
+                if (user) {
+                    // Store current user session
+                    sessionStorage.setItem('currentUser', JSON.stringify(user));
+                    
+                    // Show success message
+                    alert('Login successful! Welcome back, ' + user.name);
+                    
+                    // Redirect to home page
+                    window.location.href = 'index.html';
+                } else {
+                    alert('Invalid username/email or password.\n\nTry demo credentials:\nUsername: demo (or demo@example.com)\nPassword: demo123');
+                    
+                    // Reset button
+                    loginBtn.classList.remove('loading');
+                    loginBtn.disabled = false;
+                    loginBtn.textContent = 'Sign In';
+                }
+            }, 1000);
+        });
+
+        function forgotPassword() {
+            const username = prompt('Enter your username or email address:');
+            if (username) {
+                alert('Password reset instructions have been sent to your email address.');
+            }
+        }
+
+        // Auto-focus username field
+        document.getElementById('username').focus();
+    </script>
+</body>
+</html>
